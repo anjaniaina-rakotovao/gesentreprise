@@ -1,0 +1,688 @@
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            padding-top: 160px;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-navbar {
+            /* position: fixed; */
+            top: 56px;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 1px solid #dee2e6;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            padding: 16px 0;
+        }
+
+        #activeFilters {
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            padding: 8px 15px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #activeFilters:empty::before {
+            content: "Aucun filtre appliqué";
+            color: #6c757d;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .badge {
+            background: #e3f2fd !important;
+            color: #1976d2 !important;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge .close {
+            cursor: pointer;
+            font-weight: bold;
+            color: #1976d2;
+            opacity: 0.7;
+            margin-left: 2px;
+        }
+
+        .badge .close:hover {
+            opacity: 1;
+        }
+
+        .filter-controls {
+            padding: 0 15px;
+            display: flex;
+            gap: 20px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .filter-section {
+            min-width: 120px;
+        }
+
+        .filter-section label {
+            font-weight: 500;
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 4px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control,
+        .form-control-sm {
+            border-radius: 6px;
+            border: 1px solid #e0e6ed;
+            font-size: 13px;
+            height: 32px;
+            padding: 4px 8px;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+        }
+
+        .btn-sm {
+            background: #0d6efd;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            height: 32px;
+            font-weight: 500;
+        }
+
+        .btn-sm:hover {
+            background: #0b5ed7;
+            color: white;
+        }
+
+        .filter-radio {
+            margin-right: 6px;
+        }
+
+        .filter-section input[type="radio"]+label {
+            font-size: 13px;
+            font-weight: normal;
+            text-transform: none;
+            letter-spacing: normal;
+            color: #495057;
+            margin-right: 12px;
+        }
+
+        .candidat-list {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .candidat-list h4 {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+
+        .badge-info {
+            background: #e9ecef !important;
+            color: #495057 !important;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .age-input-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .age-input-group input {
+            width: 60px;
+        }
+
+        .address-input-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .address-input-group input {
+            width: 80px;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .diploma-section {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .diploma-selects {
+            display: flex;
+            gap: 4px;
+        }
+
+        .diploma-selects select {
+            width: 90px;
+        }
+
+        /* Styles pour les cartes de candidats */
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* Styles pour les images de profil */
+        .card-body img.rounded-circle {
+            border: 3px solid #f8f9fc;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover img.rounded-circle {
+            transform: scale(1.05);
+        }
+
+        /* Styles pour les titres */
+        .card h5 {
+            color: #5a5c69;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Styles pour les badges */
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.25rem;
+        }
+
+        .badge-info {
+            background-color: #36b9cc;
+            color: white;
+        }
+
+        .badge-secondary {
+            background-color: #858796;
+            color: white;
+        }
+
+        /* Styles pour les textes */
+        .card p {
+            color: #6e707e;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p strong {
+            color: #5a5c69;
+            font-weight: 600;
+        }
+
+        .text-muted {
+            color: #858796 !important;
+            font-size: 0.8rem;
+        }
+
+        /* Styles pour l'âge */
+        .card h5 small {
+            background-color: #f8f9fc;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+        }
+
+        /* Animation pour les cartes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Délai d'animation pour un effet en cascade */
+        .col-md-6:nth-child(1) .card {
+            animation-delay: 0.1s;
+        }
+
+        .col-md-6:nth-child(2) .card {
+            animation-delay: 0.2s;
+        }
+
+        .col-md-6:nth-child(3) .card {
+            animation-delay: 0.3s;
+        }
+
+        .col-md-6:nth-child(4) .card {
+            animation-delay: 0.4s;
+        }
+
+        .col-md-6:nth-child(5) .card {
+            animation-delay: 0.5s;
+        }
+
+        .col-md-6:nth-child(6) .card {
+            animation-delay: 0.6s;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 1rem;
+            }
+
+            .card-body img.rounded-circle {
+                width: 60px !important;
+                height: 60px !important;
+            }
+
+            .card h5 {
+                font-size: 1rem;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Style pour l'alerte "Aucun candidat trouvé" */
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+            border-radius: 0.35rem;
+            padding: 1rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Styles pour améliorer la lisibilité */
+        .card-body .mr-3 {
+            margin-right: 1rem !important;
+        }
+
+        .card-body .flex-grow-1 {
+            flex: 1;
+        }
+
+        /* Hover effects pour les badges */
+        .badge:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        /* Amélioration des espacements */
+        .mb-4 {
+            margin-bottom: 1.5rem !important;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.75rem !important;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+
+        /* Style pour les conteneurs */
+        .row {
+            margin-left: -0.75rem;
+            margin-right: -0.75rem;
+        }
+
+        .col-md-6,
+        .col-lg-4 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        /* Reset et styles de base */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fc;
+            margin: 0;
+            padding: 20px;
+            color: #5a5c69;
+        }
+
+        /* Container principal du formulaire */
+        #candidatForm {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            border: 1px solid #e3e6f0;
+            max-width: 800px;
+            margin: 2rem auto;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        /* Titre principal */
+        #candidatForm h3 {
+            color: #5a5c69;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #4e73df;
+            padding-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Sous-titres des sections */
+        #candidatForm h4 {
+            color: #36b9cc;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.2rem;
+            border-left: 4px solid #36b9cc;
+            padding-left: 0.75rem;
+        }
+
+        /* Labels */
+        #candidatForm label {
+            color: #5a5c69;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Textes comme "Nom:", "Sexe:", etc. */
+        #candidatForm {
+            line-height: 1.6;
+        }
+
+        /* Inputs texte, email, date, number */
+        #candidatForm input[type="text"],
+        #candidatForm input[type="email"],
+        #candidatForm input[type="date"],
+        #candidatForm input[type="number"],
+        #candidatForm input[type="file"] {
+            width: calc(100% - 1.5rem);
+            max-width: 400px;
+            padding: 0.75rem;
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+            font-size: 0.9rem;
+            color: #6e707e;
+            background-color: #ffffff;
+            margin: 0.25rem 0 0.5rem 0;
+            display: inline-block;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        #candidatForm input[type="text"]:focus,
+        #candidatForm input[type="email"]:focus,
+        #candidatForm input[type="date"]:focus,
+        #candidatForm input[type="number"]:focus,
+        #candidatForm input[type="file"]:focus {
+            border-color: #4e73df;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        /* Selects */
+        #candidatForm select {
+            width: calc(100% - 1.5rem);
+            max-width: 400px;
+            padding: 0.75rem;
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+            font-size: 0.9rem;
+            color: #6e707e;
+            background-color: #ffffff;
+            margin: 0.25rem 0 0.5rem 0;
+            display: inline-block;
+            cursor: pointer;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        #candidatForm select:focus {
+            border-color: #4e73df;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        /* Radio buttons */
+        #candidatForm input[type="radio"] {
+            margin-right: 0.5rem;
+            margin-left: 0;
+            transform: scale(1.2);
+            accent-color: #4e73df;
+        }
+
+        /* Gestion des <br> et espacement */
+        #candidatForm br {
+            line-height: 0.5;
+        }
+
+        /* Section sexe avec radio buttons */
+        #candidatForm input[type="radio"]+* {
+            margin-left: 0.5rem;
+        }
+
+        /* Paragraphe pour la photo */
+        #candidatForm p {
+            color: #5a5c69;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        /* Boutons principaux */
+        #candidatForm button[type="submit"] {
+            background-color: #4e73df;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.35rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            display: block;
+            margin: 2rem auto 0;
+            min-width: 150px;
+        }
+
+        #candidatForm button[type="submit"]:hover {
+            background-color: #2e59d9;
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(78, 115, 223, 0.3);
+        }
+
+        /* Boutons d'ajout */
+        #candidatForm button[type="button"] {
+            background-color: #1cc88a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            margin-left: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #candidatForm button[type="button"]:hover {
+            background-color: #17a673;
+            transform: translateY(-1px);
+            box-shadow: 0 0.25rem 0.5rem rgba(28, 200, 138, 0.3);
+        }
+
+        /* Boutons de suppression (❌) */
+        #candidatForm button[onclick*="remove"] {
+            background-color: #e74a3b;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: all 0.15s ease-in-out;
+        }
+
+        #candidatForm button[onclick*="remove"]:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        /* Listes des éléments ajoutés */
+        #langues-list,
+        #diplomes-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        #langues-list li,
+        #diplomes-list li {
+            background-color: #f8f9fc;
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.15s ease-in-out;
+        }
+
+        #langues-list li:hover,
+        #diplomes-list li:hover {
+            background-color: #eaecf4;
+            transform: translateX(5px);
+        }
+
+        /* Séparateurs HR */
+        #candidatForm hr {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #d1d3e2, transparent);
+            margin: 2rem 0;
+        }
+
+        /* Animation d'apparition du formulaire */
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Styles pour les champs requis */
+        #candidatForm input[required] {
+            border-left: 3px solid #1cc88a;
+        }
+
+        /* Style pour l'upload de fichier */
+        #candidatForm input[type="file"] {
+            padding: 0.5rem;
+            background-color: #f8f9fc;
+            cursor: pointer;
+        }
+
+        #candidatForm input[type="file"]:hover {
+            background-color: #eaecf4;
+        }
+
+        /* Responsive design pour le formulaire */
+        @media (max-width: 768px) {
+            #candidatForm {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            #candidatForm input[type="text"],
+            #candidatForm input[type="email"],
+            #candidatForm input[type="date"],
+            #candidatForm input[type="number"],
+            #candidatForm input[type="file"],
+            #candidatForm select {
+                width: calc(100% - 1.5rem);
+                max-width: none;
+            }
+
+            #candidatForm button[type="button"] {
+                margin-left: 0;
+                margin-top: 0.5rem;
+                width: 100%;
+            }
+
+            #langues-list li,
+            #diplomes-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Amélioration de l'accessibilité */
+        #candidatForm input:focus,
+        #candidatForm select:focus,
+        #candidatForm button:focus {
+            outline: 2px solid #4e73df;
+            outline-offset: 2px;
+        }

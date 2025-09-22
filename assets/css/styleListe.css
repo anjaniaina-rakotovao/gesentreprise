@@ -1,0 +1,428 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f8f9fa;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+    margin-left: 280px; /* Espace pour la navbar */
+}
+
+/* ===== NAVBAR STYLES (même que les autres pages) ===== */
+.findjob-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #ffffff;
+    color: #333;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+    border-right: 1px solid #e9ecef;
+}
+
+.findjob-navbar-brand {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.findjob-navbar-brand h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    color: white;
+}
+
+.findjob-nav-menu {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+}
+
+.findjob-nav-item {
+    margin: 0.5rem 0;
+}
+
+.nav-button {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.nav-button:focus {
+    outline: none;
+}
+
+button.findjob-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    border-radius: 0 25px 25px 0;
+    margin: 0.2rem 0;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    border-left: 4px solid transparent;
+}
+
+button.findjob-nav-link:hover {
+    background-color: #f8f9fa;
+    border-left-color: #667eea;
+    transform: translateX(5px);
+    color: #667eea;
+}
+
+button.findjob-nav-link.active {
+    background-color: rgba(102, 126, 234, 0.1);
+    border-left-color: #667eea;
+    color: #667eea;
+}
+
+.findjob-nav-icon {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+}
+
+.findjob-navbar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem 0;
+    border-top: 1px solid #e9ecef;
+    background: #f8f9fa;
+}
+
+button.findjob-logout {
+    color: #e74c3c !important;
+}
+
+button.findjob-logout:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+    border-left-color: #e74c3c;
+    color: #e74c3c !important;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.main-content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Titre principal */
+.page-title {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 2.5rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+/* Container pour la liste des tests - pleine largeur */
+.test-list-container {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    border: none;
+    padding: 0;
+}
+
+/* En-tête de la liste - plus simple */
+.list-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.list-header h2 {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.list-header .header-icon {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.test-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+/* Items de test - plus simple et ergonomique */
+.test-item {
+    border-bottom: none;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.test-item:last-child {
+    margin-bottom: 0;
+}
+
+.test-item:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1);
+}
+
+/* Formulaire dans chaque item - plus simple */
+.test-item form {
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Informations du poste - plus lisible */
+.test-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.position-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.test-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f8f9fa;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.meta-icon {
+    font-size: 0.9rem;
+}
+
+/* Bouton de test - plus raisonnable mais attractif */
+.test-submit-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.25);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 200px;
+}
+
+.test-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.35);
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+}
+
+.test-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Effet brillant simple */
+.test-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.test-submit-btn:hover::before {
+    left: 100%;
+}
+
+/* Message d'absence de tests */
+.no-tests-message {
+    text-align: center;
+    background: white;
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
+    color: #6c757d;
+    font-size: 1.2rem;
+    border: 1px solid #e9ecef;
+    margin-top: 2rem;
+}
+
+.no-tests-icon {
+    font-size: 3rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Badge de statut - plus discret */
+.status-badge {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    body {
+        margin-left: 0;
+    }
+    
+    .findjob-navbar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .findjob-navbar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .test-item form {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .test-submit-btn {
+        width: 100%;
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+        min-width: auto;
+    }
+    
+    .test-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .list-header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}
+
+/* Scrollbar pour la navbar */
+.findjob-navbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.findjob-navbar::-webkit-scrollbar-track {
+    background: #f8f9fa;
+}
+
+.findjob-navbar::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+    border-radius: 3px;
+}
+
+.findjob-navbar::-webkit-scrollbar-thumb:hover {
+    background: #adb5bd;
+}
